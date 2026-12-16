@@ -3,6 +3,9 @@
 globals {
   // IPv4: Docker port mapping and pods use it, and "::" fails where IPv6 is disabled.
   listen_ip "0.0.0.0"
+  // io_uring threads idle in io_cqring_wait, which the kernel counts as iowait:
+  // a pod with nothing to do showed ~95% IO pressure on its node. epoll is plenty here.
+  io_uring #false
 }
 
 :8080 {
